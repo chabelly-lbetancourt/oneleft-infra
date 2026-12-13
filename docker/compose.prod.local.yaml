@@ -17,9 +17,10 @@ services:
       BACKUP_BUCKET: ${BACKUP_BUCKET}
       VGW_HEALTH: /health
       VGW_CORS_ALLOW_ORIGIN: https://localhost
-    # The browser uploads the photos straight to the storage with signed links
+    # The browser uploads the photos straight to the storage with signed links. Only on 127.0.0.1: the browser is on
+    # this machine (http://localhost:7070), and users, plans and backup use the internal network
     ports:
-      - "7070:7070"
+      - "127.0.0.1:7070:7070"
     volumes:
       - storage-data:/data
     healthcheck:

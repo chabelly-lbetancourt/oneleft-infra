@@ -32,6 +32,12 @@ docker compose --profile observability up -d
 | Mailpit | `axllent/mailpit:v1.27.0` | 1025 (SMTP) · 8025 (bandeja) | Captura los correos de Keycloak sin enviarlos (HU-067) |
 | Almacenamiento de objetos | `versity/versitygw:v1.8.0` | 7070 | Fotos de perfil (HU-020) y álbumes de los planes (HU-052): compatible con S3, con enlaces firmados |
 
+Todos los puertos del entorno de desarrollo (también los de los perfiles `backend`, `frontend` y `observability`) se
+publican solo en `127.0.0.1`: se conecta con `localhost:<puerto>` desde el propio equipo, pero no desde otro de la
+misma red. La app Android en el emulador llega con `adb reverse tcp:<puerto> tcp:<puerto>`, que también entra por
+`127.0.0.1`. Así nadie de la misma red (por ejemplo, una wifi compartida) alcanza RabbitMQ, la base de datos ni las
+consolas de administración.
+
 Se usa `imresamu/postgis` porque la imagen oficial `postgis/postgis` solo se publica para `amd64`, y el
 entorno de desarrollo es un Mac con Apple Silicon (`arm64`). Es la variante multiarquitectura que mantiene uno
 de los responsables de la imagen oficial.

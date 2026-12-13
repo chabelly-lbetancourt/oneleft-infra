@@ -2,6 +2,10 @@
 # Uso: cp .env.example .env && docker compose up -d
 name: oneleft
 
+# Every port is published on 127.0.0.1 only: nothing of the development stack is reachable from the network. The
+# browser, ng serve, IntelliJ and Playwright run on this machine, and the Android emulator reaches the host through
+# adb reverse, which also lands on 127.0.0.1
+
 # Photos in the S3-compatible storage, the same bucket for users (profile photos, HU-020) and plans (albums of the
 # plans, HU-052, under memories/). The services call the storage inside the network, but sign the links for the
 # address browsers reach (the Android emulator too, with adb reverse tcp:7070)
@@ -21,7 +25,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: oneleft
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
       - ./postgres/init:/docker-entrypoint-initdb.d:ro
@@ -36,7 +40,7 @@ services:
     container_name: oneleft-redis
     command: ["redis-server", "--appendonly", "yes"]
     ports:
-      - "6379:6379"
+      - "127.0.0.1:6379:6379"
     volumes:
       - redis-data:/data
     healthcheck:
@@ -62,7 +66,7 @@ services:
       # deployed, the bucket only allows the origin of the app
       VGW_CORS_ALLOW_ORIGIN: "*"
     ports:
-      - "7070:7070"
+      - "127.0.0.1:7070:7070"
     volumes:
       - storage-data:/data
     healthcheck:
@@ -78,8 +82,8 @@ services:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
     ports:
-      - "5672:5672"
-      - "15672:15672"
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
     volumes:
       - rabbitmq-data:/var/lib/rabbitmq
     healthcheck:
@@ -122,7 +126,7 @@ services:
       SMTP_STARTTLS: ${SMTP_STARTTLS:-false}
       SMTP_SSL: ${SMTP_SSL:-false}
     ports:
-      - "8180:8180"
+      - "127.0.0.1:8180:8180"
     volumes:
       - ./keycloak/oneleft-realm.json:/opt/keycloak/data/import/oneleft-realm.json:ro
       # OneLeft login theme (same identity as the web app)
@@ -142,8 +146,8 @@ services:
     image: axllent/mailpit:v1.27.0
     container_name: oneleft-mailpit
     ports:
-      - "1025:1025"
-      - "8025:8025"
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
     healthcheck:
       test: ["CMD", "/mailpit", "readyz"]
       interval: 10s
@@ -159,7 +163,7 @@ services:
       - --config.file=/etc/prometheus/prometheus.yml
       - --storage.tsdb.retention.time=7d
     ports:
-      - "9090:9090"
+      - "127.0.0.1:9090:9090"
     volumes:
       - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - prometheus-data:/prometheus
@@ -172,7 +176,7 @@ services:
     profiles: [observability]
     command: ["-config.file=/etc/loki/local-config.yaml"]
     ports:
-      - "3100:3100"
+      - "127.0.0.1:3100:3100"
     volumes:
       - loki-data:/loki
 
@@ -188,7 +192,7 @@ services:
       GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
       GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/oneleft-microservices.json
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     volumes:
       - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
       - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
@@ -224,7 +228,7 @@ services:
       # Web origins allowed by the gateway: ng serve (4200), the web container (4300) and the Android app
       CORS_ALLOWED_ORIGINS: http://localhost:4200,http://localhost:4300,https://localhost,capacitor://localhost
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     depends_on:
       redis:
         condition: service_started
@@ -261,7 +265,7 @@ services:
       RABBITMQ_USER: ${RABBITMQ_USER}
       RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD}
     ports:
-      - "8081:8081"
+      - "127.0.0.1:8081:8081"
     depends_on:
       postgres:
         condition: service_healthy
@@ -297,7 +301,7 @@ services:
       SPRING_AI_CHAT_CLIENT_ENABLED: ${ANTHROPIC_API_KEY:+true}
       PLAN_DRAFT_MODEL: ${PLAN_DRAFT_MODEL:-claude-haiku-5-5}
     ports:
-      - "8082:8082"
+      - "127.0.0.1:8082:8082"
     depends_on:
       postgres:
         condition: service_healthy
@@ -337,7 +341,7 @@ services:
     volumes:
       - ${FCM_CREDENTIALS_DIR:-${HOME}/.oneleft/fcm}:/run/secrets/fcm:ro
     ports:
-      - "8083:8083"
+      - "127.0.0.1:8083:8083"
     depends_on:
       postgres:
         condition: service_healthy
@@ -356,7 +360,7 @@ services:
     profiles: [backend]
     mem_limit: 256m
     ports:
-      - "8087:8087"
+      - "127.0.0.1:8087:8087"
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8087/health').status == 200 else 1)"]
       interval: 10s
@@ -381,7 +385,7 @@ services:
       RABBITMQ_USER: ${RABBITMQ_USER}
       RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD}
     ports:
-      - "8084:8084"
+      - "127.0.0.1:8084:8084"
     depends_on:
       postgres:
         condition: service_healthy
@@ -412,7 +416,7 @@ services:
       RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD}
       REDIS_HOST: redis
     ports:
-      - "8085:8085"
+      - "127.0.0.1:8085:8085"
     depends_on:
       postgres:
         condition: service_healthy
@@ -443,7 +447,7 @@ services:
       RABBITMQ_USER: ${RABBITMQ_USER}
       RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD}
     ports:
-      - "8086:8086"
+      - "127.0.0.1:8086:8086"
     depends_on:
       postgres:
         condition: service_healthy
@@ -468,7 +472,7 @@ services:
     container_name: oneleft-web
     profiles: [frontend]
     ports:
-      - "4300:8080"
+      - "127.0.0.1:4300:8080"
     # 127.0.0.1, not localhost: BusyBox wget tries ::1 first and nginx only listens on IPv4
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/healthz >/dev/null"]
