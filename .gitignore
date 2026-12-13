@@ -8,3 +8,6 @@ kubeconfig*
 .DS_Store
 .env.*
 !.env*.example
+# Keys of Firebase service accounts (frontend#55): they live outside the repository
+*firebase-adminsdk*.json
+service-account*.json
