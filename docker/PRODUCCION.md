@@ -55,6 +55,9 @@ Las variables `STORAGE_*` del bucket de las fotos las reciben `users` (fotos de 
 fotos de cada plan, HU-052, bajo el prefijo `memories/`): un solo bucket y una sola clave para los dos. Sin ellas,
 `plans` arranca igual, pero el álbum responde `503 memory.unavailable`.
 
+La clave de Firebase (avisos en Android, frontend#55) no va en el `.env`: es un fichero aparte en la instancia, como
+se explica [más abajo](#avisos-en-android-con-la-app-cerrada-firebase-frontend55).
+
 ## El realm de Keycloak
 
 El realm de desarrollo trae personas de prueba con contraseñas conocidas y las URL locales de la web, así que no se
@@ -86,6 +89,55 @@ app se crea también desde la consola.
 responde «no disponible». La frase sale de la instancia hacia el proveedor (no se guarda), y así lo dice el texto de
 privacidad. El modelo se cambia con `PLAN_DRAFT_MODEL`.
 
+## Avisos en Android con la app cerrada: Firebase (frontend#55)
+
+`notifications` envía los avisos a la app Android por Firebase Cloud Messaging. Solo se activa si
+`FCM_CREDENTIALS_FILE` tiene valor en el `.env` de la instancia: sin ella, el servicio arranca igual y los avisos solo
+llegan con la app abierta (SSE y Web Push). La clave de la cuenta de servicio es un secreto y vive fuera del
+repositorio, en una carpeta de la instancia que se monta en solo lectura (`FCM_CREDENTIALS_DIR`, por defecto
+`~/.oneleft/fcm`, montada en `/run/secrets/fcm`).
+
+1. En la [consola de Firebase](https://console.firebase.google.com/), proyecto `oneleft-c5549`: **Configuración del
+   proyecto > Cuentas de servicio > Generar nueva clave privada**. Se descarga un JSON; no se pega en ningún chat ni
+   se adjunta a issues.
+2. En la instancia, la carpeta la crea el usuario de la instancia (no `sudo`) **antes del primer `up` que incluya
+   este montaje**, tenga o no la clave (ver [Puesta en marcha](#puesta-en-marcha-en-la-instancia)):
+
+```bash
+mkdir -p ~/.oneleft/fcm
+```
+
+   Si ya hubo un `up` sin la carpeta, Docker la creó como `root` y el `scp` falla con `Permission denied`. Se
+   recupera devolviéndola al usuario:
+
+```bash
+sudo chown "$USER": ~/.oneleft ~/.oneleft/fcm
+```
+
+   Después se copia el JSON por SSH (`scp`) como `~/.oneleft/fcm/service-account.json` y se borra la copia local.
+3. El fichero queda con permisos `600` y como propietario el usuario con el que corre el contenedor (`oneleft`, sin
+   privilegios), porque si no, no puede leerlo:
+
+```bash
+chmod 600 ~/.oneleft/fcm/service-account.json
+```
+
+```bash
+sudo chown "$(docker run --rm --entrypoint id ghcr.io/chabelly-lbetancourt/oneleft-notifications:latest -u)" ~/.oneleft/fcm/service-account.json
+```
+
+4. En el `.env`: `FCM_CREDENTIALS_FILE=/run/secrets/fcm/service-account.json` (la ruta dentro del contenedor) y se
+   recrea el servicio:
+
+```bash
+docker compose -f compose.prod.yaml up -d --wait notifications
+```
+
+El log dice `FCM is on for the Firebase project oneleft-c5549`. Con la variable puesta y el fichero ausente o ilegible,
+`notifications` no arranca (`Cannot read the FCM service account in …`), para que un despliegue mal hecho se note.
+`pre` y `pro` pueden usar la misma clave, porque la app Android es una sola. Si la clave se filtra: borrarla en la misma
+pantalla de la consola, generar otra y repetir los pasos.
+
 ## Copia diaria de PostgreSQL
 
 El servicio `backup` (imagen [`backup/`](backup), construida en la instancia) hace cada día, a `BACKUP_TIME` (UTC),
@@ -106,6 +158,14 @@ docker compose -f compose.prod.yaml run --rm --entrypoint sh backup -c 'aws s3 c
 ```
 
 ## Puesta en marcha en la instancia
+
+La carpeta de la clave de Firebase se crea primero como el usuario de la instancia, también al actualizar una
+instancia que aún no la tiene: si no existe, el `up` la crea Docker como `root` y luego no se puede copiar la clave
+([Firebase](#avisos-en-android-con-la-app-cerrada-firebase-frontend55), paso 2).
+
+```bash
+mkdir -p ~/.oneleft/fcm
+```
 
 ```bash
 docker login ghcr.io

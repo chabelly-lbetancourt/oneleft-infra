@@ -329,6 +329,13 @@ services:
       VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
       # Who to notify first (HU-012). Without the ranker, or if it fails, the nearest people go first
       RANKER_URL: http://ranker:8087
+      # Notices on Android with the app closed (frontend#55): path, inside the container, of the JSON key of a Firebase
+      # service account. Empty: FCM is off and the service starts the same. To turn it on, README «Firebase»
+      FCM_CREDENTIALS_FILE: ${FCM_CREDENTIALS_FILE:-}
+    # Folder of the host with the Firebase key, read-only. A folder and not the file: if it is missing Docker creates it
+    # empty instead of failing (a missing file would become a folder with its name)
+    volumes:
+      - ${FCM_CREDENTIALS_DIR:-${HOME}/.oneleft/fcm}:/run/secrets/fcm:ro
     ports:
       - "8083:8083"
     depends_on:

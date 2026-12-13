@@ -71,7 +71,7 @@ docker compose --profile backend --profile observability up -d --build
 | `oneleft-gateway` | 8080 | Swagger UI en <http://localhost:8080/swagger-ui.html> |
 | `oneleft-users` | 8081 | Fotos de perfil en `oneleft-storage` (HU-020) |
 | `oneleft-plans` | 8082 | Pregunta a `social` si se pueden ver los planes recientes de alguien (HU-048). Álbum de fotos de cada plan en `oneleft-storage` (HU-052) |
-| `oneleft-notifications` | 8083 | Avisos de planes cercanos (HU-006); Web Push con las claves VAPID de `.env` |
+| `oneleft-notifications` | 8083 | Avisos de planes cercanos (HU-006); Web Push con las claves VAPID de `.env` y, en Android con la app cerrada, Firebase Cloud Messaging (frontend#55) |
 | `oneleft-chat` | 8084 | Chat de cada plan (HU-008); el gateway hace de relé de su WebSocket en `ws://localhost:8080/ws/chat` |
 | `oneleft-social` | 8085 | Seguir a personas (HU-047): perfiles públicos o privados y solicitudes; pregunta a `users` el nombre de alguien nuevo. Feed de actividad (HU-051): escucha los eventos de `plans` en las colas `social.*` de RabbitMQ y guarda en Redis la primera página de cada feed |
 | `oneleft-reputation` | 8086 | Reputación dirigida por eventos (HU-009): escucha los eventos de `plans` en colas duraderas y guarda un libro de apuntes inmutable |
@@ -91,6 +91,23 @@ docker compose --profile backend --profile observability up -d --build
 - **Web Push (HU-006):** `notifications` firma los avisos con un par de claves VAPID. Se generan una vez con
   `./generate-vapid-keys.sh --write`, que las escribe en `.env` (nunca en el repositorio). Sin ellas, los avisos solo
   llegan dentro de la app. Cambiarlas invalida las suscripciones de los navegadores.
+- **Firebase, avisos en Android con la app cerrada (frontend#55):** `notifications` envía los avisos a la app
+  Android por Firebase Cloud Messaging con la clave de una cuenta de servicio del proyecto de Firebase
+  (`oneleft-c5549`). Sin ella el servicio arranca igual y los avisos solo llegan con la app abierta. Para activarlo:
+  1. En la [consola de Firebase](https://console.firebase.google.com/), proyecto `oneleft-c5549`: **Configuración del
+     proyecto > Cuentas de servicio > Generar nueva clave privada**. Se descarga un JSON
+     (`oneleft-c5549-firebase-adminsdk-….json`). Es un secreto: nunca en el repositorio, en un chat ni en una captura.
+  2. Guárdalo fuera del repositorio, en la carpeta que se monta en el contenedor (`FCM_CREDENTIALS_DIR`, por defecto
+     `~/.oneleft/fcm`), con el nombre `service-account.json` y solo legible por ti:
+     `mkdir -p ~/.oneleft/fcm && mv ~/Downloads/oneleft-c5549-firebase-adminsdk-*.json ~/.oneleft/fcm/service-account.json && chmod 600 ~/.oneleft/fcm/service-account.json`
+  3. En `.env`: `FCM_CREDENTIALS_FILE=/run/secrets/fcm/service-account.json` (la ruta dentro del contenedor; la
+     carpeta se monta en solo lectura) y recrea el servicio: `docker compose --profile backend up -d notifications`.
+     El log dice `FCM is on for the Firebase project oneleft-c5549`.
+
+  Si la carpeta no existe, Docker la crea vacía al arrancar (por eso se monta la carpeta y no el fichero). Con
+  `FCM_CREDENTIALS_FILE` puesta y el fichero ausente o ilegible, `notifications` **no arranca**
+  (`Cannot read the FCM service account in …`): así un despliegue mal hecho se nota enseguida. Para apagarlo, deja
+  `FCM_CREDENTIALS_FILE` vacía. Si se filtra la clave, bórrala en la misma pantalla de la consola y genera otra.
 - **Correos de Keycloak (HU-067):** al registrarse con correo y contraseña hay que verificar el correo antes de
   entrar, y «¿Has olvidado tu contraseña?» envía un enlace para cambiarla. Quien entra con Google no verifica nada
   (`trustEmail`). En local, Keycloak envía por SMTP a Mailpit, que no los reenvía a nadie: se leen en
