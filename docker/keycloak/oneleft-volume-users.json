@@ -1,0 +1,607 @@
+{
+  "format": "oneleft-volume-seed-keycloak",
+  "version": 1,
+  "worldHash": "956ecd25f80fa627bc83a684db5a6d116685b3a837995e0d86129ca3fc8534b3",
+  "users": [
+    {
+      "id": "d4f205a6-0a9e-32bf-9f14-086be4acb135",
+      "username": "vol01@oneleft.test",
+      "email": "vol01@oneleft.test",
+      "firstName": "Rocío",
+      "lastName": "Cano",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "01109381-2cf5-3139-878f-88e191d9def0",
+      "username": "vol02@oneleft.test",
+      "email": "vol02@oneleft.test",
+      "firstName": "Raúl",
+      "lastName": "Iglesias Ortega",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "b8f33296-6f8c-3220-b7e6-a53088f09378",
+      "username": "vol03@oneleft.test",
+      "email": "vol03@oneleft.test",
+      "firstName": "Noa",
+      "lastName": "Sáez Garrido",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "3e483939-7630-3b6d-a5f9-a40fcd01259f",
+      "username": "vol04@oneleft.test",
+      "email": "vol04@oneleft.test",
+      "firstName": "Lorena",
+      "lastName": "Navarro Vicente",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "169de182-95ae-30bc-9720-4dc02e54787f",
+      "username": "vol05@oneleft.test",
+      "email": "vol05@oneleft.test",
+      "firstName": "Fernando",
+      "lastName": "Castro Sáez",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "2a4d3d28-5cb3-32af-b4d2-5bfda9a9f0be",
+      "username": "vol06@oneleft.test",
+      "email": "vol06@oneleft.test",
+      "firstName": "Íñigo",
+      "lastName": "Ibáñez",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "407d37aa-31f7-38f1-93b1-47f38c2fead3",
+      "username": "vol07@oneleft.test",
+      "email": "vol07@oneleft.test",
+      "firstName": "Clara",
+      "lastName": "Pastor",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "be1b23d8-6494-337e-a00f-91c5742d9a66",
+      "username": "vol08@oneleft.test",
+      "email": "vol08@oneleft.test",
+      "firstName": "Cristina",
+      "lastName": "Ibáñez Marín",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "50569809-98ee-3f82-b883-e6d95d851eb2",
+      "username": "vol09@oneleft.test",
+      "email": "vol09@oneleft.test",
+      "firstName": "Hugo",
+      "lastName": "Herrera Vicente",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "e0107fae-b7fe-35b8-b5b4-c32ad4971ce4",
+      "username": "vol10@oneleft.test",
+      "email": "vol10@oneleft.test",
+      "firstName": "Julia",
+      "lastName": "Carrasco",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "25488625-4be1-3f76-8491-516cb4e9f4f4",
+      "username": "vol11@oneleft.test",
+      "email": "vol11@oneleft.test",
+      "firstName": "Ainhoa",
+      "lastName": "Sáez Benítez",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "cfe127e6-9be8-3828-996f-7d6021bdd438",
+      "username": "vol12@oneleft.test",
+      "email": "vol12@oneleft.test",
+      "firstName": "Miguel",
+      "lastName": "Carrasco",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "5491dba1-6305-3c1f-9808-337f54f691d1",
+      "username": "vol13@oneleft.test",
+      "email": "vol13@oneleft.test",
+      "firstName": "Mario",
+      "lastName": "Soler",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "597919bd-5331-3f9c-8639-2eba08a3faec",
+      "username": "vol14@oneleft.test",
+      "email": "vol14@oneleft.test",
+      "firstName": "Carmen",
+      "lastName": "Soler Santos",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "898b784f-eb45-33d6-abe2-99bcacc7de9d",
+      "username": "vol15@oneleft.test",
+      "email": "vol15@oneleft.test",
+      "firstName": "Marcos",
+      "lastName": "Santos Vidal",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "e67b26f0-d7f9-35df-b02a-7915514c47d8",
+      "username": "vol16@oneleft.test",
+      "email": "vol16@oneleft.test",
+      "firstName": "Olga",
+      "lastName": "Blanco Benítez",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "8fc059e6-bba3-35e4-bd65-1eb956d0fb49",
+      "username": "vol17@oneleft.test",
+      "email": "vol17@oneleft.test",
+      "firstName": "Pilar",
+      "lastName": "Aguilar",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "f55a1624-e8fa-378b-a592-7083684c822a",
+      "username": "vol18@oneleft.test",
+      "email": "vol18@oneleft.test",
+      "firstName": "Elena",
+      "lastName": "Ibáñez",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "78c56138-70cf-37be-97f8-76e9a4c86d69",
+      "username": "vol19@oneleft.test",
+      "email": "vol19@oneleft.test",
+      "firstName": "Carlos",
+      "lastName": "Garrido Molina",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "d782526e-47ab-3542-92da-224855a0ad75",
+      "username": "vol20@oneleft.test",
+      "email": "vol20@oneleft.test",
+      "firstName": "Tomás",
+      "lastName": "Serrano",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "5976a3c8-7fcc-392d-b6c1-fef76436ec97",
+      "username": "vol21@oneleft.test",
+      "email": "vol21@oneleft.test",
+      "firstName": "Gonzalo",
+      "lastName": "Rubio",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "c4c27e13-3654-3127-b945-f56ac2e59ebc",
+      "username": "vol22@oneleft.test",
+      "email": "vol22@oneleft.test",
+      "firstName": "Alex",
+      "lastName": "Vega Medina",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "9ca51c71-655f-38d8-80f8-aa62189794f5",
+      "username": "vol23@oneleft.test",
+      "email": "vol23@oneleft.test",
+      "firstName": "Natalia",
+      "lastName": "Castro",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "474cb43e-26d0-3feb-8b19-a532d651df48",
+      "username": "vol24@oneleft.test",
+      "email": "vol24@oneleft.test",
+      "firstName": "Óscar",
+      "lastName": "Rubio",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "26c9e835-9014-3d9b-a387-3cc9eb8f052c",
+      "username": "vol25@oneleft.test",
+      "email": "vol25@oneleft.test",
+      "firstName": "Daniel",
+      "lastName": "Serrano",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "b2007522-b27c-3c13-a798-89098c646f14",
+      "username": "vol26@oneleft.test",
+      "email": "vol26@oneleft.test",
+      "firstName": "Luis",
+      "lastName": "Calvo",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "be79739d-f8a0-3a5c-aca6-ce076dfcfbfe",
+      "username": "vol27@oneleft.test",
+      "email": "vol27@oneleft.test",
+      "firstName": "Raquel",
+      "lastName": "Ibáñez",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "c8ee4b79-e09d-3c2f-801d-e927578c77f4",
+      "username": "vol28@oneleft.test",
+      "email": "vol28@oneleft.test",
+      "firstName": "Teresa",
+      "lastName": "Guerrero",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "2a0ff436-bf75-35ca-8e2b-20e06f6aed71",
+      "username": "vol29@oneleft.test",
+      "email": "vol29@oneleft.test",
+      "firstName": "Pablo",
+      "lastName": "Aguilar Vidal",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "4e94786a-601c-3c17-ae7a-9a554b82d7ba",
+      "username": "vol30@oneleft.test",
+      "email": "vol30@oneleft.test",
+      "firstName": "Héctor",
+      "lastName": "Mora Delgado",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "684d4a22-c9c1-31c0-b3c9-b90e8cbed258",
+      "username": "vol31@oneleft.test",
+      "email": "vol31@oneleft.test",
+      "firstName": "Amaia",
+      "lastName": "Vidal",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "c5c0525d-886d-3487-b610-d1303bd78277",
+      "username": "vol32@oneleft.test",
+      "email": "vol32@oneleft.test",
+      "firstName": "Manuel",
+      "lastName": "Guerrero Castro",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "45d29a0b-bd80-3d07-b5db-1744f077226c",
+      "username": "vol33@oneleft.test",
+      "email": "vol33@oneleft.test",
+      "firstName": "Álvaro",
+      "lastName": "Vidal",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "5d60461f-3e86-3b28-8d39-c7a479738174",
+      "username": "vol34@oneleft.test",
+      "email": "vol34@oneleft.test",
+      "firstName": "Eva",
+      "lastName": "Cano Herrera",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "88d36d4f-e5ba-3724-bfad-a162c7b8e2b2",
+      "username": "vol35@oneleft.test",
+      "email": "vol35@oneleft.test",
+      "firstName": "Ariel",
+      "lastName": "Pastor",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "69e9dc48-98fd-3324-8b1a-9e7413ba4d86",
+      "username": "vol36@oneleft.test",
+      "email": "vol36@oneleft.test",
+      "firstName": "Silvia",
+      "lastName": "Blanco Cano",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "40bf1628-a767-3344-965e-60ce27c77ae1",
+      "username": "vol37@oneleft.test",
+      "email": "vol37@oneleft.test",
+      "firstName": "Alba",
+      "lastName": "Soler Méndez",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "4955bd9a-b7a4-368b-9643-c706aedad22a",
+      "username": "vol38@oneleft.test",
+      "email": "vol38@oneleft.test",
+      "firstName": "Patricia",
+      "lastName": "Cortés",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "b3198400-2aa2-3c73-888d-ad2c026c9e5c",
+      "username": "vol39@oneleft.test",
+      "email": "vol39@oneleft.test",
+      "firstName": "Víctor",
+      "lastName": "Rubio Serrano",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "077af37a-e7c9-3733-b88d-f4e23dbbd7f1",
+      "username": "vol40@oneleft.test",
+      "email": "vol40@oneleft.test",
+      "firstName": "Andrés",
+      "lastName": "Iglesias",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "c21236ac-2330-3936-9e64-70233941c267",
+      "username": "vol41@oneleft.test",
+      "email": "vol41@oneleft.test",
+      "firstName": "Joaquín",
+      "lastName": "Rubio",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "0b5605de-53d0-31e2-8bea-8ec141c4a006",
+      "username": "vol42@oneleft.test",
+      "email": "vol42@oneleft.test",
+      "firstName": "Nicolás",
+      "lastName": "Serrano",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "6e251867-0988-37d0-987c-15198b659829",
+      "username": "vol43@oneleft.test",
+      "email": "vol43@oneleft.test",
+      "firstName": "Noelia",
+      "lastName": "Iglesias",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "22031710-1def-3143-b31c-14a5eca9c9b7",
+      "username": "vol44@oneleft.test",
+      "email": "vol44@oneleft.test",
+      "firstName": "Beatriz",
+      "lastName": "Guerrero",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "4eaf8c38-0ad2-3553-9ba2-0645820e1696",
+      "username": "vol45@oneleft.test",
+      "email": "vol45@oneleft.test",
+      "firstName": "Nerea",
+      "lastName": "Molina Lozano",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "efa56842-507f-389a-b144-3af5ed00bf49",
+      "username": "vol46@oneleft.test",
+      "email": "vol46@oneleft.test",
+      "firstName": "Celia",
+      "lastName": "Benítez Méndez",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "5ce2cf49-d2a2-3900-be17-bf7854c40ee3",
+      "username": "vol47@oneleft.test",
+      "email": "vol47@oneleft.test",
+      "firstName": "Paula",
+      "lastName": "Arias Montero",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "bd5ffd2c-8af3-31af-9263-f96e4aa58a16",
+      "username": "vol48@oneleft.test",
+      "email": "vol48@oneleft.test",
+      "firstName": "Antonio",
+      "lastName": "Montero",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "bf06ca1c-74e5-337f-ab42-6ea291848a89",
+      "username": "vol49@oneleft.test",
+      "email": "vol49@oneleft.test",
+      "firstName": "Marina",
+      "lastName": "Cortés",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "id": "f1cd2c02-82ce-3659-8a14-91ba8d35e700",
+      "username": "vol50@oneleft.test",
+      "email": "vol50@oneleft.test",
+      "firstName": "Adrián",
+      "lastName": "Medina",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ]
+    }
+  ]
+}
