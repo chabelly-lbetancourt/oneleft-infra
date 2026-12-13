@@ -124,6 +124,95 @@ docker compose --profile backend --profile observability up -d --build
   renombrarlas al inglés en backend#33), vacía la base de datos del servicio y reinícialo:
   `postgres/reset-service-database.sh plans` (o `users`, `notifications`, `chat`, `social` o `reputation`). Solo en local: borra los datos de ese servicio.
 
+## Modo volumen (50 personas y 500 planes)
+
+Para probar la app con datos realistas (listas largas, mapas llenos, varios niveles de reputación) sin tocar el
+entorno de desarrollo, el perfil `seed-volume` del backend (backend#167) siembra 50 personas sintéticas y 500 planes:
+pasados, en curso y futuros. Los planes futuros empiezan entre el momento de la siembra y 48 h después.
+
+- **Bases de datos aparte:** `users_volume`, `plans_volume`, `notifications_volume`, `chat_volume`, `social_volume` y
+  `reputation_volume`, en el mismo PostgreSQL. También el vhost `volume` de RabbitMQ y el índice 1 de Redis. Las bases
+  de datos de desarrollo, el vhost `/` y el índice 0 no se tocan nunca, y el seed pequeño (`seed`) no se ejecuta aquí,
+  así que sus recuentos (los que usan los E2E) no cambian.
+- **Guarda:** cada servicio solo siembra si su base de datos termina en `_volume`; si no, registra un ERROR y no hace
+  nada. El perfil nunca se activa con `pro`, y los scripts de esta sección se niegan a borrar cualquier base de datos
+  que no termine en `_volume`.
+- **Datos sintéticos y deterministas:** los genera `oneleft-backend/tools/volume-seed` con una semilla fija; los ids
+  son estables (los mismos en cada ejecución) y las fechas son relativas a cada ejecución.
+
+### Primera vez
+
+Con las dependencias en marcha (`docker compose up -d`) y las imágenes del backend construidas con el seeder:
+
+```bash
+volume/prepare-volume.sh
+```
+
+Crea las seis bases de datos (con PostGIS en `plans_volume`) y el vhost `volume`. Solo crea lo que falta: se puede
+repetir. Después, las 50 cuentas en el Keycloak de desarrollo (`vol01@oneleft.test` a `vol50@oneleft.test`), con la
+contraseña de prueba `VOLUME_USERS_PASSWORD` del `.env` (copiar la línea de `.env.example` si falta):
+
+```bash
+keycloak/sync-volume-users.sh
+```
+
+Lee `keycloak/oneleft-volume-users.json`, que escribe el generador del backend (no se edita a mano), y lo valida con
+`keycloak/check-volume-users.py`. Las cuentas tienen ids fijos, el rol `user` y el correo verificado. Si ya existían,
+recupera los nombres y el correo del fichero. La contraseña solo se lee del entorno: nunca se escribe en un fichero, en
+la línea de órdenes de un proceso ni en la salida (el script solo imprime recuentos). Se puede repetir. Estas cuentas no
+están en `oneleft-realm.json`, así que ni los E2E ni el realm de producción las ven.
+
+### Cada ejecución
+
+```bash
+volume/run-volume.sh
+```
+
+Para los contenedores del backend, recrea el vhost `volume` (sin mensajes viejos con ids que se repiten), vacía el
+índice 1 de Redis, toma el "ancla" (la hora de la VM de Docker, la misma que ven los servicios) y arranca el perfil
+`backend` con `compose.volume.yaml`. Cada servicio borra lo que generó la ejecución anterior y lo genera de nuevo con
+fechas relativas a esa ancla, en una sola transacción. Al terminar, el script comprueba que los seis servicios han
+aplicado el ancla y, si alguno no, dice cuál y falla: basta con volver a ejecutarlo. Con `--build` reconstruye antes las
+imágenes.
+
+- **Refrescar las fechas:** volver a ejecutar `volume/run-volume.sh`. Un reinicio de un contenedor (o de Docker Desktop)
+  conserva su ancla y no regenera nada.
+- **Si un servicio tarda más de 15 minutos** desde el ancla en arrancar, no regenera (sus planes "futuros" ya habrían
+  empezado) y el script falla al final. En este equipo de 8 GB puede pasar alguna vez: se repite.
+- **Memoria:** es el mismo perfil `backend` de siempre, con las mismas imágenes; no añade contenedores.
+
+### Qué se conserva y qué se regenera
+
+- **Se regenera** todo lo que genera el seed: perfiles, preferencias y alertas de las 50 personas, los 500 planes y lo
+  que cuelga de ellos (participantes, solicitudes, material, chat, actividad, avisos y reputación).
+- **Se borra con los planes del volumen** lo que alguien haya hecho a mano dentro de ellos (por ejemplo, Ana apuntada a
+  uno de esos planes), porque el plan cambia de fechas y de miembros.
+- **Se conserva** lo hecho a mano fuera de esos planes, también por las 50 personas: un plan creado a mano, un
+  seguimiento o una alerta que no están en el fichero, un bloqueo. La reputación derivada (rachas, insignias y
+  puntuaciones) se recalcula con las reglas reales.
+- Fuera de alcance: fotos y álbumes, bloqueos y denuncias, e historial de avisos enviados.
+
+### Volver al modo desarrollo
+
+```bash
+docker compose --profile backend up -d
+```
+
+Compose ve otra configuración (sin el overlay) y recrea los servicios con las bases de datos de desarrollo y el perfil
+`seed`. Las cuentas `volNN` solo deben usarse en modo volumen: si alguien entra con una de ellas en modo desarrollo,
+`users` le crea un perfil en la base de datos de desarrollo y cambian los recuentos del seed pequeño.
+
+### Retirarlo
+
+```bash
+volume/drop-volume.sh --with-users
+```
+
+Pide escribir `volume` para confirmar y se niega mientras algún contenedor del backend siga en modo volumen. Borra las
+seis bases de datos `_volume` (lista fija, nada más), el vhost `volume` y el índice 1 de Redis. Con `--with-users` borra
+también las 50 cuentas de Keycloak, solo por los ids del fichero (`keycloak/sync-volume-users.sh --delete`, que vuelve a
+pedir confirmación); sin la opción, las cuentas se quedan.
+
 ## Web en contenedor (perfil `frontend`)
 
 Con `oneleft-frontend` clonado junto a `oneleft-infra`, la web se construye con su propio `Dockerfile` y se sirve con

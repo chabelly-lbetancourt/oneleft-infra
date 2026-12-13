@@ -1,0 +1,62 @@
+# Volume mode (backend#167): 50 people and 500 plans in separate databases (<svc>_volume), RabbitMQ vhost "volume"
+# and Redis database 1. Start it only with volume/run-volume.sh, which sets VOLUME_SEED_ANCHOR on every run: each
+# service deletes what the previous run generated and generates it again with dates relative to that anchor, and only
+# against a database whose name ends in _volume. Back to development: docker compose --profile backend up -d
+# Development only: it adds no container and no port (those of compose.yaml are on 127.0.0.1 already)
+x-volume-env: &volume-env
+  # seed-volume instead of seed: the small seed never writes in the volume databases
+  SPRING_PROFILES_ACTIVE: observability,seed-volume
+  SPRING_DATA_REDIS_DATABASE: "1"
+  SPRING_RABBITMQ_VIRTUALHOST: volume
+  ONELEFT_SEED_VOLUME_ANCHOR: ${VOLUME_SEED_ANCHOR:?run volume/run-volume.sh, which sets the anchor}
+
+services:
+  gateway:
+    environment:
+      # Rate limiting buckets apart from development
+      SPRING_DATA_REDIS_DATABASE: "1"
+
+  users:
+    environment:
+      <<: *volume-env
+      DB_URL: jdbc:postgresql://postgres:5432/users_volume
+
+  plans:
+    environment:
+      <<: *volume-env
+      DB_URL: jdbc:postgresql://postgres:5432/plans_volume
+      # The scheduler of the life cycle waits for chat, which starts after plans and uses anonymous queues
+      ONELEFT_PLANS_LIFECYCLE_INITIALDELAY: PT2M
+    # The consumers declare their durable queues when they start, and the vhost is new on every run: plans waits
+    # for them so the events of its scheduler (attendance closed of the plans in progress) are not dropped
+    depends_on:
+      reputation:
+        condition: service_healthy
+      social:
+        condition: service_healthy
+      notifications:
+        condition: service_healthy
+
+  notifications:
+    environment:
+      <<: *volume-env
+      DB_URL: jdbc:postgresql://postgres:5432/notifications_volume
+
+  chat:
+    environment:
+      <<: *volume-env
+      DB_URL: jdbc:postgresql://postgres:5432/chat_volume
+
+  social:
+    environment:
+      <<: *volume-env
+      DB_URL: jdbc:postgresql://postgres:5432/social_volume
+
+  # reputation announces the perks of each level: the queue of notifications must exist before
+  reputation:
+    environment:
+      <<: *volume-env
+      DB_URL: jdbc:postgresql://postgres:5432/reputation_volume
+    depends_on:
+      notifications:
+        condition: service_healthy

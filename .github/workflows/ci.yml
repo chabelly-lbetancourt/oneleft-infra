@@ -29,6 +29,16 @@ jobs:
         run: |
           docker compose --env-file .env.example --profile backend --profile observability config --quiet
 
+      # Volume mode (backend#167): volume/run-volume.sh sets the anchor on every run; any valid value checks the overlay
+      - name: Volume mode Compose and scripts
+        env:
+          VOLUME_SEED_ANCHOR: 2026-01-01T00:00:00Z
+        run: |
+          docker compose --env-file .env.example -f compose.yaml -f compose.volume.yaml --profile backend config --quiet
+          shellcheck -x volume/prepare-volume.sh volume/run-volume.sh volume/drop-volume.sh \
+            keycloak/sync-volume-users.sh
+          python3 -m unittest discover -s keycloak -p 'test_check_volume_users.py'
+
       - name: Production Compose (and its local test)
         env:
           # Required by the Compose file (the oneleft-accounts client of Keycloak); the example leaves it empty
